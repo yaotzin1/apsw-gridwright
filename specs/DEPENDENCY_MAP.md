@@ -265,6 +265,7 @@ gantt
     loading-indicators (addon, spinner, skeleton)  :done, load, 2026-10-16, 2026-10-17
     spinner-cell-colors (loading-indicators)       :done, scol, 2026-10-19, 2026-10-19
     refresh-and-expand-indicators (loading, tree)  :done, rexp, 2026-10-19, 2026-10-19
+    release-1-0 (parked, preconditions)            :rel10, 2026-12-03, 2026-12-03
 
     section Tree
     tree-cell-path (tree-data)                    :done, tpath, 2026-10-14, 2026-10-14
