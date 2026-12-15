@@ -129,6 +129,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
     "bench:render": "vitest run --config vitest.bench.config.ts",
     "bench:agents": "node bench/agents/bench.mjs",
     "test:smoke": "npm run build && vitest run --config vitest.smoke.config.ts",
@@ -154,6 +155,9 @@
     "esbuild": "^0.28.2",
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
+    },
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.13"
     }
   },
   "peerDependencies": {
@@ -173,6 +177,8 @@
     "@emotion/styled": "^11.14.1",
     "@eslint/js": "^9.17.0",
     "@mui/material": "^9.4.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
