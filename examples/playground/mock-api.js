@@ -156,7 +156,11 @@ function applyTreeChange(change) {
         case 'update': {
             const row = FILES.get(String(change.rowId));
             if (!row) return { ok: false, message: `No row ${change.rowId}.` };
-            Object.assign(row, change.row, { id: row.id, parentId: row.parentId, position: row.position });
+            // Copy own keys with defineProperty-free plain assignment, skipping `__proto__`: Object.assign
+            // would run that key through the setter and swap the record's prototype.
+            for (const [key, value] of Object.entries(change.row ?? {})) {
+                if (key !== '__proto__' && key !== 'id' && key !== 'parentId' && key !== 'position') row[key] = value;
+            }
             return { ok: true };
         }
 

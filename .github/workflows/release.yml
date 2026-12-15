@@ -25,8 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: npm-publish
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -36,7 +36,7 @@ jobs:
       # short-lived publish credential, so no npm token is stored anywhere. Staged publishing
       # (`npm stage publish`) needs npm 11.15.0 or newer, and Node 22 ships npm 10.
       - name: npm with trusted publishing
-        run: npm install -g npm@^11.15.0
+        run: npm install -g npm@11.15.0
 
       - run: npm ci
 
@@ -92,12 +92,9 @@ jobs:
       - name: Full verification gate
         run: npm run verify
 
-      # Authenticated by trusted publishing. NPM_TOKEN is only a fallback for a registry without it,
-      # and is empty when the secret does not exist.
+      # Authenticated by trusted publishing alone: no long-lived npm token is read here.
       - name: Stage publish
         run: npm stage publish $WORKSPACE --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   # A GitHub Release per published version, so the repository shows what shipped and watchers are
   # notified. It runs only after the npm publish succeeded, in a separate job so the publishing job
@@ -110,7 +107,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Release notes from the changelog
         run: |

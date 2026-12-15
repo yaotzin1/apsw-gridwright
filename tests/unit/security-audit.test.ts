@@ -1,7 +1,7 @@
 // @vitest-environment node
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { auditDist, auditManifest, auditNpmrc, auditSource, runAudit } from '../../scripts/security-audit.mjs';
+import { auditDist, auditManifest, auditNpmrc, auditSource, runAudit, SOURCE_DIRECTORIES } from '../../scripts/security-audit.mjs';
 import { resolveStaticPath } from '../../scripts/serve-example.mjs';
 
 const rules = (file: string, text: string) => auditSource(file, text).map((finding) => finding.rule);
@@ -59,6 +59,10 @@ describe('the security gate refuses exploit-prone code', () => {
         expect(rules('src/react/x.ts', "window.open('https://example.com')")).toContain('window/open');
         expect(rules('src/core/x.ts', "import { exec } from 'node:child_process';")).toContain('code-execution/node-modules');
         expect(rules('src/core/x.ts', 'console.log(row)')).toContain('logging/console-log');
+        // The published workspaces get the package rules too, and the scan covers site/ and bench/.
+        expect(rules('packages/vue/src/x.ts', 'console.log(row)')).toContain('logging/console-log');
+        expect(rules('packages/vue/tests/x.ts', 'console.log(row)')).not.toContain('logging/console-log');
+        expect(SOURCE_DIRECTORIES).toEqual(expect.arrayContaining(['site', 'bench']));
         expect(rules('scripts/tool.mjs', 'console.log("done")')).toEqual([]);
     });
 
