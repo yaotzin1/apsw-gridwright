@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SELF = path.relative(ROOT, fileURLToPath(import.meta.url)).split(path.sep).join('/');
 
 /** Directories scanned for source rules. Tests are included: a test is code that runs too. */
-export const SOURCE_DIRECTORIES = ['src', 'packages', 'examples', 'scripts', 'tests', '.githooks'];
+export const SOURCE_DIRECTORIES = ['src', 'packages', 'examples', 'scripts', 'tests', 'site', 'bench', '.githooks'];
 const SOURCE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.jsx', '.html']);
 const IGNORED_DIRECTORIES = new Set(['node_modules', 'dist', 'coverage', '.git']);
 
@@ -133,7 +133,8 @@ const relative = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 /** Scans one file's text. Exported for the tests. */
 export function auditSource(relativePath, text) {
     const findings = [];
-    const isPackage = relativePath.startsWith('src/');
+    // The published workspaces ship to consumers exactly as src/ does, so they get the package rules.
+    const isPackage = relativePath.startsWith('src/') || /^packages\/[^/]+\/src\//.test(relativePath);
     const isTest = relativePath.startsWith('tests/');
     const lines = text.split(/\r?\n/);
 
