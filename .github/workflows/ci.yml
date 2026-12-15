@@ -98,8 +98,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Unit and React suites
-        run: npm test
+      # The suites with the coverage thresholds in vitest.config.ts enforced, so coverage cannot
+      # fall without a red build.
+      - name: Unit and React suites, with coverage thresholds
+        run: npm test -- --coverage
 
       - name: Build
         run: npm run build
