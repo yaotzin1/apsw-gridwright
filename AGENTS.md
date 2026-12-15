@@ -53,6 +53,8 @@ npm run build
 npm run test:smoke        # builds, then tests dist/ through the export map
 npm run check:exports     # audits the manifest, export map and bundles
 npm run verify            # everything above, in the order CI runs it
+npm run test:coverage     # the suites with the coverage thresholds (CI runs these on every PR)
+npm run test:mutation     # Stryker on the engine; slow, weekly in CI, add -- --mutate <file> for one file
 ```
 
 `npm run verify` is the gate. A change is not done until it has passed end to end, and

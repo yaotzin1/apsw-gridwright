@@ -1,0 +1,71 @@
+name: Mutation testing
+
+# Mutation testing changes the engine a little at a time and asks whether a test notices. It is far
+# slower than the suites, so it is not a pull request check: it runs weekly, and on demand from the
+# Actions tab. A mutant that survives is behaviour no test pins down, which is the failure that
+# plausible agent-written code hides behind. The score is a number to watch, not a gate (yet).
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    name: Mutation score, ${{ matrix.group }}
+    runs-on: ubuntu-latest
+    # One file of about four hundred mutants takes ten minutes on a laptop, so the engine is split
+    # into groups that run side by side, each with its own incremental cache.
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: values-columns
+            mutate: 'src/core/{columns,emitter,errors,values}.ts'
+          - group: pipeline-query
+            mutate: 'src/core/{pipeline,query}.ts'
+          - group: virtual
+            mutate: 'src/core/{virtual,virtual-columns}.ts'
+          - group: data-sources
+            mutate: 'src/data/{capabilities,local,remote,rest,windowed}.ts'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      # The incremental file from the last run, so only mutants in changed code run again.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: reports/stryker-incremental.json
+          key: stryker-${{ matrix.group }}-${{ github.sha }}
+          restore-keys: stryker-${{ matrix.group }}-
+
+      - name: Mutation run
+        run: npm run test:mutation -- --mutate '${{ matrix.mutate }}'
+
+      - name: Score in the job summary
+        if: always()
+        run: |
+          if [ -f reports/mutation/mutation.json ]; then
+            node -e "
+              const r = require('./reports/mutation/mutation.json');
+              const c = {};
+              for (const f of Object.values(r.files)) for (const m of f.mutants) c[m.status] = (c[m.status] || 0) + 1;
+              const killed = (c.Killed || 0) + (c.Timeout || 0);
+              const valid = killed + (c.Survived || 0) + (c.NoCoverage || 0);
+              console.log('### Mutation score: ' + (100 * killed / valid).toFixed(1) + '%\n\n' + JSON.stringify(c));
+            " >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: mutation-report-${{ matrix.group }}
+          path: reports/mutation
