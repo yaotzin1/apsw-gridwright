@@ -13,6 +13,7 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { AGENT_PAGES } from './copy-agent-docs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -48,6 +49,14 @@ function checkExportTargets(manifest = pkg, base = '') {
     };
 
     walk(manifest.exports, base ? `${manifest.name}` : '');
+}
+
+/** Every page an agent is pointed at must be in the build, or the README sends it to a missing file. */
+function checkAgentDocs() {
+    for (const page of AGENT_PAGES) {
+        if (exists(`dist/docs/${page}`)) ok(`dist/docs/${page}`);
+        else fail(`dist/docs/${page} is missing; tsup copies it through scripts/copy-agent-docs.mjs. Run: npm run build`);
+    }
 }
 
 /** `files` decides what npm publishes; a typo here ships an empty package. */
@@ -513,6 +522,7 @@ checkViewEntriesAreFrameworkFree();
 checkViewTypesAreFrameworkFree();
 checkNoRuntimeDependencies();
 checkStylesheet();
+checkAgentDocs();
 checkGridIsMuiFree();
 await checkRuntimeExports();
 

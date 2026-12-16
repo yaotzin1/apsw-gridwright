@@ -16,6 +16,7 @@ options type beside its factory.
   `rowDetail`, `cellNavigation`, `virtualRows`, `virtualColumns`, `urlSync`
 - [Parts](#parts), for a layout composed by hand
 - [Class names](#class-names)
+- [Package files](#package-files)
 
 `TRow` is your row type throughout.
 
@@ -154,7 +155,7 @@ menu as well. A menu previewed on hover opens over the row, between the pointer 
 
 | Field | Type | Default | What it does |
 | :--- | :--- | :--- | :--- |
-| `type` | `'text' \| 'number' \| 'date' \| 'select'` | `'text'` | Decides the conditions: text contains, starts with…; number greater than, between…; date on, after, before…; select is any of. |
+| `type` | `'file' \| 'number' \| 'date' \| 'select'` | `'file'` | Decides the conditions: text contains, starts with…; number greater than, between…; date on, after, before…; select is any of. |
 | `choices` | `{ value, label }[]` | — | For `select`: the values offered. `value` is compared and sent; `label` is shown, already translated. |
 | `operators` | `FilterOperator[]` | every operator of the type | Narrows or reorders the conditions. The first is where a new filter starts. |
 
@@ -163,7 +164,7 @@ menu as well. A menu previewed on hover opens over the row, between the pointer 
 | Field | Type | Default | What it does |
 | :--- | :--- | :--- | :--- |
 | `editable` | `boolean \| (row) => boolean` | `true` | Whether this row's cell can be edited. |
-| `inputType` | `'text' \| 'number' \| 'date' \| 'checkbox' \| 'select'` | `'text'` | The built-in editor's input. |
+| `inputType` | `'file' \| 'number' \| 'date' \| 'checkbox' \| 'select'` | `'file'` | The built-in editor's input. |
 | `choices` | `{ value: string, label: string }[]` | — | For `select`: the options. |
 | `parse` | `(input: string) => value` | numbers for `number`, booleans for `checkbox`, else the text | Turns what was typed into the value committed. |
 | `editor` | `(context) => ReactNode` | — | Replaces the built-in editor. `context`: `value`, `row`, `rowId`, `column`, `commit(next)`, `cancel()`. |
@@ -777,3 +778,9 @@ class of each part. The stylesheet's CSS custom properties are the other way to 
 | `stale` | the failed-refresh banner | `gw-stale` |
 | `filterTrigger` | a header's filter button | `gw-filter-trigger` |
 | `filterDialog` | the filter dialog | `gw-filter-dialog` |
+
+## Package files
+
+The package publishes `dist`, `README.md`, `LICENSE` and `CHANGELOG.md`. Inside `dist`, `docs/` holds five pages
+for an agent working in your application: `agent-playbook.md`, `react-playbook.md`, `api.md`, `data-sources.md`
+and `getting-started.md`. They are the same files as under this repository's `docs/`, copied by the build.

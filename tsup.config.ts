@@ -28,6 +28,9 @@ export default defineConfig({
     external: ['react', 'react-dom', 'react/jsx-runtime'],
     // Copies src/styles/styles.css to dist/styles.css, which `exports["./styles.css"]` publishes.
     publicDir: 'src/styles',
+    // Copies the documentation pages an agent in a consumer's app needs into dist/docs, the one place the
+    // package publishes from (`files` is an allowlist the security audit holds to dist and four root files).
+    onSuccess: 'node scripts/copy-agent-docs.mjs',
     outExtension({ format }) {
         return { js: format === 'cjs' ? '.cjs' : '.js' };
     },
