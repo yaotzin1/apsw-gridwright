@@ -107,6 +107,8 @@ es, fr and pl, dark mode, CSS custom properties for theming, TypeScript types, E
 - **Written to be used by coding agents too.** [docs/agent-playbook.md](docs/agent-playbook.md) is the
   grid's rules condensed for an AI agent writing grid code in your app, and
   [docs/agent-benchmark.md](docs/agent-benchmark.md) measures it: 90 agent trials, what passed, and the limits of that evidence.
+  The package ships the agent playbook, React playbook, API reference, data-source guide and getting-started
+  inside it, so an agent in your app can read them from `node_modules/@apsw/gridwright/dist/docs/`.
 - **Every feature is an add-on, and yours has the same reach.** There is no internal API the
   built-in add-ons use and yours cannot.
 - **It never invents a number.** When a paginating API sends no total, the grid says "of many"

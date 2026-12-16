@@ -10,6 +10,13 @@ worth a major.
 
 ## [Unreleased]
 
+### Added
+
+- **Documentation pages for agents in the tarball** (`specs/ship-agent-docs`, minor). The build now copies
+  `agent-playbook.md`, `react-playbook.md`, `api.md`, `data-sources.md` and `getting-started.md` into
+  `dist/docs`, so an agent in an application can read them from `node_modules/@apsw/gridwright/dist/docs/`.
+  No runtime code, export or default changes; the README says where they are.
+
 ## [0.25.1] — 2026-11-14
 
 ### Changed
